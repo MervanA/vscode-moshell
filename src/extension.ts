@@ -222,7 +222,21 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
     // -------------------------------------------------------------------------
     if (/^(?:else\s+)?if\b/.test(code)) {
       const condition = code.replace(/^(?:else\s+)?if\s+/, '');
-      if (/\S(?:==|!=|!~|~)\S|\S(?:==|!=|!~|~)\s|\s(?:==|!=|!~|~)\S/.test(condition)) {
+      // Check each condition operator (==, !=, !~, ~) as a whole token so `!~` isn't split into `!` + `~`
+      const opRegex = /(?<![=!])(?:==|!=|!~|~)(?!=)/g;
+      let opMatch: RegExpExecArray | null;
+      let missingOpSpace = false;
+      while ((opMatch = opRegex.exec(condition)) !== null) {
+        const start = opMatch.index;
+        const end = start + opMatch[0].length;
+        const leftOk = start > 0 && /\s/.test(condition[start - 1]);
+        const rightOk = end < condition.length && /\s/.test(condition[end]);
+        if (!leftOk || !rightOk) {
+          missingOpSpace = true;
+          break;
+        }
+      }
+      if (missingOpSpace) {
         issues.push(
           new vscode.Diagnostic(
             lineRange,
@@ -240,7 +254,8 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
           )
         );
       }
-      if (/[()]/.test(condition)) {
+      // Flag condition grouping like `if ($a == 1)` without false-positiving on regex groups like `~ ^(A|B)$`
+      if (/^\s*\(|(?:&&|\|\|)\s*\(/.test(condition)) {
         issues.push(
           new vscode.Diagnostic(
             lineRange,

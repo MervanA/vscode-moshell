@@ -2,6 +2,12 @@
 
 All notable changes to the **MoShell / AMOS Language Support** extension will be documented in this file.
 
+## [0.1.2] - 2026-12-23
+
+### Fixed
+- **Linter `!~` False Positive:** Condition operator spacing check now tokenizes `==`, `!=`, `!~`, and `~` as whole operators instead of misreading `!~` as missing a space before `~`.
+- **Linter Regex Groups in `if`:** Parentheses inside `~` / `!~` regexes (e.g., `if $type ~ ^(ERBS|MSRBS)$`) are no longer flagged as condition grouping.
+
 ## [0.1.1] - 2026-12-23
 
 ### Added
