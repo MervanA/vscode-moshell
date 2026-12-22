@@ -1,0 +1,172 @@
+{
+  "MoShell Script Header": {
+    "prefix": "header",
+    "body": [
+      "# =============================================================================",
+      "# Script:  ${1:script_name.mos}",
+      "# Purpose: ${2:Describe what this script collects or audits}",
+      "# Usage:   run ${1:script_name.mos} [${3:args}]",
+      "# =============================================================================",
+      "",
+      "\\$userpath = `pwd`",
+      "\\$logpath = ${4:/tmp}",
+      "\\$logpath = `if [ -d \\$logpath ] && [ -x \\$logpath ] && [ -w \\$logpath ] && [ -r \\$logpath ]; then echo \\$logpath; else echo \\$userpath; fi`",
+      "\\$date = `date +%y%m%d_%H%M`",
+      "\\$outfile = \\$logpath/\\$nodename_${5:report}_\\$date.txt",
+      "",
+      "lt ${6:ManagedElement|FieldReplaceableUnit|Lm\\$|FeatureState|CapacityState}",
+      "$0"
+    ],
+    "description": "Production-safe MoShell script header with writable logpath fallback and narrow lt"
+  },
+  "Narrow MO Tree Load (lt)": {
+    "prefix": "lt",
+    "body": [
+      "lt ${1:ManagedElement|FieldReplaceableUnit|EUtranCellFDD|EUtranCellTDD|NRCellDU|SectorCarrier|NRSectorCarrier}"
+    ],
+    "description": "Load only required MO classes (avoids slow lt all)"
+  },
+  "If Block": {
+    "prefix": "if",
+    "body": [
+      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:value}",
+      "  $0",
+      "fi"
+    ],
+    "description": "MoShell if / fi block (spaces around operators required)"
+  },
+  "If / Else Block": {
+    "prefix": "ifelse",
+    "body": [
+      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:value}",
+      "  ${4:# true branch}",
+      "else",
+      "  ${5:# false branch}",
+      "fi$0"
+    ],
+    "description": "MoShell if / else / fi block"
+  },
+  "If / Else If / Else Block": {
+    "prefix": "ifelif",
+    "body": [
+      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:val1}",
+      "  ${4:# branch 1}",
+      "else if ${1:\\$var} ${5|==,!=,~,!~,>,<|} ${6:val2}",
+      "  ${7:# branch 2}",
+      "else",
+      "  ${8:# fallback}",
+      "fi$0"
+    ],
+    "description": "MoShell if / else if / else / fi block"
+  },
+  "Loop Over MO Group": {
+    "prefix": "formo",
+    "body": [
+      "ma ${1:moGrp} ${2:^EUtranCell[FT]DD}",
+      "if \\$nr_of_mos > 0",
+      "  for \\$mo in ${1:moGrp}",
+      "    ${3:get \\$mo ${4:attribute} > \\$val}",
+      "    $0",
+      "  done",
+      "fi",
+      "mr ${1:moGrp}"
+    ],
+    "description": "Create an MO group, guard $nr_of_mos > 0, iterate, and clean up"
+  },
+  "Loop Over Hashtable": {
+    "prefix": "forhash",
+    "body": [
+      "for \\$${1:key} in \\$${2:hashtable}",
+      "  print \\$${1:key} = \\$${2:hashtable}[\\$${1:key}]",
+      "  $0",
+      "done"
+    ],
+    "description": "Iterate over keys of a MoShell hashtable"
+  },
+  "Numeric For Loop": {
+    "prefix": "forrange",
+    "body": [
+      "for \\$${1:i} = ${2:1} to ${3:10}",
+      "  $0",
+      "done"
+    ],
+    "description": "Numeric for $i = start to end loop"
+  },
+  "User-Defined Function": {
+    "prefix": "func",
+    "body": [
+      "func ${1:my_function}",
+      "  ${2:# Arguments available as \\$1, \\$2, ...}",
+      "  $0",
+      "endfunc"
+    ],
+    "description": "Define a MoShell function (func / endfunc)"
+  },
+  "Capture Output to Logfile": {
+    "prefix": "log",
+    "body": [
+      "l+m ${1:\\$logfile}",
+      "${2:hget FieldReplaceableUnit productName|isSharedWithExternalMe|productData@productName}",
+      "l-",
+      "! ${3:grep -i \"Radio\" ${1:\\$logfile}}$0"
+    ],
+    "description": "Capture MO command output to a logfile for Unix/Perl post-processing"
+  },
+  "Get Attribute into Variable": {
+    "prefix": "getvar",
+    "body": [
+      "get ${1:ManagedElement=1} ${2:^productName\\$} > \\$${3:var}$0"
+    ],
+    "description": "Read an MO attribute into a script variable"
+  },
+  "Horizontal Attribute Table (hget)": {
+    "prefix": "hget",
+    "body": [
+      "hget ${1:^EUtranCellFDD} ${2:administrativeState|operationalState|earfcndl|dlChannelBandwidth}$0"
+    ],
+    "description": "Print MO attributes in a compact horizontal table"
+  },
+  "String Substitution": {
+    "prefix": "sub",
+    "body": [
+      "\\$${1:out} = \\$${2:in} -s ${3:pattern} -r ${4:replacement} ${5:-g}$0"
+    ],
+    "description": "MoShell regex string replacement (-s pattern -r replacement [-g])"
+  },
+  "License & HWAC Inventory (invl)": {
+    "prefix": "invl",
+    "body": [
+      "invl${1| ,c,r,cr|}$0"
+    ],
+    "description": "Print full feature & HWAC license status (optional CSV / refresh)"
+  },
+  "CPRI & RF Topology (invxtyg)": {
+    "prefix": "invx",
+    "body": [
+      "invxtyg${1| ,d|}$0"
+    ],
+    "description": "Print CPRI links and RF topology (add d for IRU-DOT)"
+  },
+  "Safe Write Guard (safe+ / u+)": {
+    "prefix": "safe",
+    "body": [
+      "safe+",
+      "u+ ${1:\\$logpath/undo_\\$nodename.mos}",
+      "${2:# Place set/bl/deb/cr/del commands here}",
+      "$0",
+      "u-",
+      "safe-"
+    ],
+    "description": "Wrap MO write commands with strict matching (safe+) and undo logging (u+)"
+  },
+  "Safe Polling Loop (wait)": {
+    "prefix": "waitloop",
+    "body": [
+      "for ${1:10}",
+      "  ${2:st ${3:EUtranCellFDD}}",
+      "  wait ${4:5s}",
+      "done$0"
+    ],
+    "description": "Polling loop using wait (never sleep, which hangs on loop abort)"
+  }
+}

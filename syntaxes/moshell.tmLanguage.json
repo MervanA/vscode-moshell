@@ -1,0 +1,313 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "MoShell",
+  "scopeName": "source.moshell",
+  "fileTypes": [
+    "mos",
+    "moshell",
+    "moshellrc"
+  ],
+  "patterns": [
+    { "include": "#comments" },
+    { "include": "#shell-escape" },
+    { "include": "#function-definition" },
+    { "include": "#control-keywords" },
+    { "include": "#mode-toggles" },
+    { "include": "#commands-write" },
+    { "include": "#commands-pm" },
+    { "include": "#commands-mo-read" },
+    { "include": "#commands-node-utility" },
+    { "include": "#backticks" },
+    { "include": "#strings" },
+    { "include": "#builtin-functions" },
+    { "include": "#variables" },
+    { "include": "#mo-identifiers" },
+    { "include": "#struct-access" },
+    { "include": "#regex-tokens" },
+    { "include": "#cli-flags" },
+    { "include": "#operators" },
+    { "include": "#numbers" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.number-sign.moshell",
+          "match": "(?:^|\\s)#.*$"
+        }
+      ]
+    },
+    "shell-escape": {
+      "patterns": [
+        {
+          "match": "^\\s*(!)(.*)$",
+          "captures": {
+            "1": { "name": "keyword.operator.shell-escape.moshell" },
+            "2": {
+              "name": "meta.embedded.line.shell.moshell",
+              "patterns": [
+                { "include": "#strings" },
+                { "include": "#variables" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "function-definition": {
+      "patterns": [
+        {
+          "match": "^\\s*(func)\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": { "name": "keyword.control.function.moshell" },
+            "2": { "name": "entity.name.function.moshell" }
+          }
+        },
+        {
+          "match": "^\\s*(endfunc)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "keyword.control.function.moshell" }
+          }
+        }
+      ]
+    },
+    "control-keywords": {
+      "patterns": [
+        {
+          "match": "^\\s*(else\\s+if|if|else|fi|for|done|return)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "keyword.control.moshell" }
+          }
+        },
+        {
+          "name": "keyword.control.loop-clause.moshell",
+          "match": "\\b(in|to|ever)\\b"
+        }
+      ]
+    },
+    "mode-toggles": {
+      "patterns": [
+        {
+          "match": "^\\s*(safe[+-?]|s\\+\\+|s[+-?]|u\\+s?|u-|u\\?|u!!|u!|r\\+s?|r-|r\\?|l\\+[mso]*|l-s?|l\\?|c\\+|c[012?-]|sql[+-?]|prox[+-]?|conf[bld]*[+-]?|gsg?[+-]?|col|ul)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "storage.modifier.toggle.moshell" }
+          }
+        }
+      ]
+    },
+    "commands-write": {
+      "patterns": [
+        {
+          "match": "^\\s*(l?set[mc1ipx]*|l?eset[c1]*|l?rset[1s]*|l?fset[i]?|l?bl[s1]*|l?deb[1]?|l?acc[eny]*|l?facc|cr[en1x]*|l?del[b1x]*|l?rdel|l?fdel|sc[gwd]*|l?pcr[pcfpdazg]*|pcrk[fvd]*|pbl|pdeb|pdel|pset[d]?|cv(?:mk|ms|set|rm[us]*|rbrm|put|re)|pgu[cfr]*|progkill|fclean[fade]*|ftput[1c]*|ftdel[1a]*|edit|resub|rinp[cm]*|orxio[ad]*|orxs[d]?|ors[vdiacp]*)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "keyword.other.command.write.moshell" }
+          }
+        }
+      ]
+    },
+    "commands-pm": {
+      "patterns": [
+        {
+          "match": "^\\s*(pmom[acdpo]*|kmom[d]?|l?pget[m]?|l?spget|l?hpget[cm]*|l?pdiff|l?hpdiff[m]?|pmx2?[hfdnsckwlb3zeityjp89]*|pmr[agfkwop3z]*|pme[fdcgurvxyz]*|pst|pgets[mnr]*|emom)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "support.function.command.pm.moshell" }
+          }
+        }
+      ]
+    },
+    "commands-mo-read": {
+      "patterns": [
+        {
+          "match": "^\\s*(mom[abcdfloprtuxin]*|c?ltc?[1-9]?|lcc?[1-9]?|ld[c]?|l?lu|l?pr[sm]*|l?ma[i]?|l?mr[i]?|mp|l?get[dmi]*|l?hget[cdmi]*|l?kget[m]?|l?zget|l?fro[m]?|sql|select|l?st|prod|l?lk[ox]*|l?acl|l?gm[cd]*|irun|run[x1prz]*|trun[is1cr]*|pol[bcdghikmpsruwy]*|re[i]?|getmom|flt[c]?|l?fget[i]?|l?eget|l?s(?:get|kget|hget)|l?diff[admoxirq]*|l?rget[d]?|diffs|w2f)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "support.function.command.mo.moshell" }
+          }
+        }
+      ]
+    },
+    "commands-node-utility": {
+      "patterns": [
+        {
+          "match": "^\\s*(cv(?:ls1?|cu|get[fud]*|fa|fd)|inv[hlxbpctyrgfausd]*|cab[adefghlmrstxc]*|sdi[cjrxd]*|sdx[arc]*|stc[pr]*|std[ar]*|stv[br]*|stt[r]?|sta[rc01]*|ste[gr]*|sti[bcfopr]*|sts[c]?|str|stz[hrc01]*|hc[iuzdv]*|dcg[meiabsrfkxo]*|trg[idfubgs]*|lkr[a]?|ir[cdpsomt]*|gr[acdfprsx]*|tg[rcd]*|ueregprint|uer[dtispv]*|ced[hpsgr]*|al[atkcguz]*|lg[a-z0-8]*|mfa[grcpln]*|mfc[rc]*|mfh|mfi[trcgln]*|mfs[hvgrc]*|mft[adshy]*|mfm[adshy]*|oran|orx[acglpr]*|ori[shxc]*|orf[elptb]*|ort[se]*|orp[icdseurlxth]*|uv|pv|dbc[isa]*|dbd[p]?|dbcv[r]?|coli|comcli|ecli|esci|yangcli\\+?|netconf[ygx]*|mcl[d]?|l?mcc|bo[ar]?|ba[swdpmu]*|br[wdm]*|be\\d*|bp|lh[zx]*|mon[?dubcfstkaxevwz46-]*|procload|proctemp|proglist|fte|tc[lesap]*|goxb[acib]*|ftree[fd1]*|ftget[1c]*|ftrun|htget|hi|time[mt]*|pipe|lmid[ch]*|upid[om]*|ip2d|d2ip|h2ip|h2d|d2h|h2b|b2h|d2b|b2d|rb2ip|z2f|encpw[f]?|mos2ro|gpg|esi2dcg[k]?|enm|wait|wf[oat]*|print|alias[f]?|unalias|lf[c]?|bg[gsw]?|smd[slcr]*|split|dia[a-z]*|pe[clk]*|q|by|exit|quit)(?=\\s|$|#)",
+          "captures": {
+            "1": { "name": "support.function.command.utility.moshell" }
+          }
+        }
+      ]
+    },
+    "backticks": {
+      "patterns": [
+        {
+          "name": "string.interpolated.backtick.moshell",
+          "begin": "`",
+          "end": "`",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.moshell" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.moshell" }
+          },
+          "patterns": [
+            { "include": "#variables" },
+            { "name": "constant.character.escape.moshell", "match": "\\\\." }
+          ]
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.moshell",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.moshell" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.moshell" }
+          },
+          "patterns": [
+            { "name": "constant.character.escape.moshell", "match": "\\\\." },
+            { "include": "#variables" }
+          ]
+        },
+        {
+          "name": "string.quoted.single.moshell",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.moshell" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.moshell" }
+          }
+        }
+      ]
+    },
+    "builtin-functions": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.moshell",
+          "match": "\\b(readinput|readinputsilent|readfile|split|check_ip_contact|proxy)(?=\\s*\\()"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.language.preset.moshell",
+          "match": "\\$(?:moshell_version|moshelldir|moshellrc|globmoshellrc|gawk|scripts|logdir|tempdir|jarxmldir|moshell_cmdfile|ipaddress|ws_ip|local_ws_ip|nodename|uname|os|password|amosrb_pid|gawk_pid|session_id|sshdpid|sshdport|cpplinux|comcli|yangcli|cloudmom|momversion|momfile|nodetype|Me|comtopmomversion|momparts|rats|gnbfunctions|mibprefix|momdocnumber|momdocrevision|cellomomversion|cppversion|returncode|command_result|action_result|nr_of_mos_ok|nr_of_mos|nr_of_alarms|nr_of_scanners|nr_of_counter_instances|nr_of_vars|nr_of_lines|split_last|split_separator|errorline|errorcmdline|nextcmdline|bg_status|bg_log|bg_runtime|bg_command|logfile|[0-9]+)\\b"
+        },
+        {
+          "match": "(\\$)([A-Za-z_][A-Za-z0-9_]*)(\\[)([^\\]]+)(\\])",
+          "captures": {
+            "1": { "name": "punctuation.definition.variable.moshell" },
+            "2": { "name": "variable.other.hashtable.moshell" },
+            "3": { "name": "punctuation.section.brackets.begin.moshell" },
+            "4": {
+              "name": "meta.hashtable.index.moshell",
+              "patterns": [
+                { "include": "#variables" },
+                { "name": "string.unquoted.key.moshell", "match": "[^\\]]+" }
+              ]
+            },
+            "5": { "name": "punctuation.section.brackets.end.moshell" }
+          }
+        },
+        {
+          "match": "(\\$)([A-Za-z_][A-Za-z0-9_]*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.variable.moshell" },
+            "2": { "name": "variable.other.moshell" }
+          }
+        }
+      ]
+    },
+    "mo-identifiers": {
+      "patterns": [
+        {
+          "match": "(?<![A-Za-z0-9_$\\-])(\\^)?([A-Za-z][A-Za-z0-9_\\[\\]\\.]*)(=)(?!=)([^\\s,;]+)",
+          "captures": {
+            "1": { "name": "string.regexp.moshell" },
+            "2": {
+              "name": "entity.name.tag.mo.moshell",
+              "patterns": [
+                { "include": "#regex-tokens" }
+              ]
+            },
+            "3": { "name": "punctuation.separator.key-value.moshell" },
+            "4": {
+              "name": "constant.other.mo-id.moshell",
+              "patterns": [
+                { "include": "#variables" },
+                { "include": "#regex-tokens" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "regex-tokens": {
+      "patterns": [
+        {
+          "name": "string.regexp.moshell",
+          "match": "(?:(?<=^|\\s|,|=|\\|)\\^|\\$(?=\\s|,|\\||$)|\\.\\*|\\.\\+|\\.\\?|\\[[^\\]\\s]+\\])"
+        }
+      ]
+    },
+    "struct-access": {
+      "patterns": [
+        {
+          "match": "\\b([a-z][A-Za-z0-9_]*)(@)([A-Za-z0-9_]+)\\b",
+          "captures": {
+            "1": { "name": "variable.other.property.moshell" },
+            "2": { "name": "keyword.operator.struct.moshell" },
+            "3": { "name": "variable.other.property.field.moshell" }
+          }
+        }
+      ]
+    },
+    "cli-flags": {
+      "patterns": [
+        {
+          "match": "(?:^|\\s)(-[a-zA-Z0-9]+)(?=\\s|$)",
+          "captures": {
+            "1": { "name": "variable.parameter.flag.moshell" }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.comparison.moshell",
+          "match": "(?:==|!=|!~|~|&&|\\|\\|)"
+        },
+        {
+          "name": "keyword.operator.redirect.moshell",
+          "match": "(?:\\s>\\s|\\s<\\s|\\s=\\s|\\|)"
+        },
+        {
+          "name": "keyword.operator.arithmetic.moshell",
+          "match": "\\s[+*/-]\\s"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.moshell",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.duration.moshell",
+          "match": "\\b\\d+(?:s|m|h|d|rop)\\b"
+        },
+        {
+          "name": "constant.numeric.moshell",
+          "match": "\\b\\d+(?:\\.\\d+)?\\b"
+        }
+      ]
+    }
+  }
+}

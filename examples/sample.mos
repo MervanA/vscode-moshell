@@ -1,0 +1,87 @@
+# =============================================================================
+# Script:  sample_audit.mos
+# Purpose: Showcase MoShell 26.0y syntax highlighting & code folding
+# =============================================================================
+
+$userpath = `pwd`
+$date = `date +%y%m%d`
+$logfile = $userpath/$nodename_audit_$date.log
+
+# Load only required MO classes (avoid lt all)
+lt ManagedElement|FieldReplaceableUnit|Lm$|FeatureState|CapacityState|EmergencyUnlock|NRSectorCarrier|EUtranCellFDD
+
+# MO Addressing: RDN, Anchored RDN, Lowercase Regex, LDN, and FDN
+get EUtranCellFDD=1 userLabel
+get ^EUtranCellFDD=1$ userLabel
+get eutrancellfdd=.*[8L] administrativeState
+lget Lm=1,EmergencyUnlock=1 state
+get SubNetwork=ONRM,MeContext=SITE1,ManagedElement=1 swVersion
+
+# Read node metadata into variables
+get 0 productName > $nodeType
+get FieldReplaceableUnit=1 productData > $productData
+$PRODNAME = $productData[productName] -s \x20 -g
+get Lm=1 ^fingerprint$ > $FINGER
+
+# Check emergency / integration unlock status
+get Lm=1,EmergencyUnlock state > $EMR
+get Lm=1,IntegrationUnlock state > $INT
+
+if $EMR ~ ^ACTIV
+  get Lm=1,EmergencyUnlock expiration > $em_expire
+else if $INT ~ ^ACTIV
+  get Lm=1,IntegrationUnlock expiration > $in_expire
+else
+  $EMR_DATE = N/A
+fi
+
+# User-defined function for NR FDD bandwidth
+func nr_bandwidth
+  $NRFDDBW5MHz = 0
+  ma nrCarrierGroup ^NRSectorCarrier
+  if $nr_of_mos > 0
+    for $mo in nrCarrierGroup
+      get $mo arfcnDL > $arfcn
+      if $arfcn < 600000
+        get $mo bSChannelBwDL > $bw
+        $NRFDDBW5MHz = $NRFDDBW5MHz + $bw
+      fi
+    done
+  fi
+  mr nrCarrierGroup
+  $NRFDDBW5MHzreq = $NRFDDBW5MHz / 5
+endfunc
+
+nr_bandwidth
+
+# Hashtable example & built-in functions
+$band[C0] = 10
+$band[C1] = 20
+$proxylist[0] = proxy($Me)
+for $k in $band
+  print Key $k -> $band[$k] MHz
+done
+
+# Capture MO table to logfile and post-process via shell escape
+l+m $logfile
+hget FieldReplaceableUnit productName|isSharedWithExternalMe|productData@productName
+invlc
+invxtyg
+l-
+! grep -i "Radio" $logfile
+
+# PM & safe write examples
+pmx -m 2 ^EUtranCellFDD pmRaSuccCbra
+safe+
+u+ $userpath/undo_$nodename.mos
+# set EUtranCellFDD=1 userLabel "Sector_1"
+u-
+safe-
+
+# Polling with wait (never sleep)
+for 3
+  st EUtranCellFDD
+  wait 5s
+done
+
+return

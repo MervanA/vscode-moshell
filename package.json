@@ -1,0 +1,94 @@
+{
+  "name": "moshell-language",
+  "displayName": "MoShell / AMOS Language Support",
+  "description": "Syntax highlighting, hover docs, context-aware autocomplete, linting, and snippets for Ericsson MoShell / AMOS (.mos) scripts (MoShell 26.0y).",
+  "version": "0.1.0",
+  "publisher": "MervanA",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0B1F3A",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "activationEvents": [
+    "onLanguage:moshell"
+  ],
+  "main": "./out/extension.js",
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "moshell",
+    "amos",
+    "ericsson",
+    "telecom",
+    "ran",
+    "5g",
+    "lte",
+    "radionode",
+    "mos",
+    "scripting"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MervanA/vscode-moshell.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MervanA/vscode-moshell/issues"
+  },
+  "homepage": "https://github.com/MervanA/vscode-moshell#readme",
+  "contributes": {
+    "languages": [
+      {
+        "id": "moshell",
+        "aliases": [
+          "MoShell",
+          "moshell",
+          "AMOS"
+        ],
+        "extensions": [
+          ".mos",
+          ".moshell"
+        ],
+        "filenames": [
+          "moshellrc",
+          ".moshellrc",
+          "globmoshellrc"
+        ],
+        "filenamePatterns": [
+          "*moshellrc*"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "moshell",
+        "scopeName": "source.moshell",
+        "path": "./syntaxes/moshell.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "moshell",
+        "path": "./snippets/moshell.code-snippets"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc --watch --watchFile fixedPollingInterval --watchDirectory fixedPollingInterval -p ./",
+    "validate": "node -e \"['package.json','language-configuration.json','syntaxes/moshell.tmLanguage.json','snippets/moshell.code-snippets'].forEach(f => { JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('OK:', f); })\"",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "typescript": "^5.5.0"
+  }
+}
