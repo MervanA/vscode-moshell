@@ -72,20 +72,20 @@ syn match   moshellCmdUtil '\v^\s*\zs(cv(ls1?|cu|get[fud]*|fa|fd)|inv[hlxbpctyrg
 syn match   moshellBuiltin '\v<(readinput|readinputsilent|readfile|split|check_ip_contact|proxy)\ze\s*\('
 
 " ---------------------------------------------------------------------------
-" Variables (Preset, Hashtables, User)
+" Variables (User first, then Hashtables & Preset so specific rules win in Vim)
 " ---------------------------------------------------------------------------
-syn match   moshellPresetVar '\v\$(moshell_version|moshelldir|moshellrc|globmoshellrc|gawk|scripts|logdir|tempdir|jarxmldir|moshell_cmdfile|ipaddress|ws_ip|local_ws_ip|nodename|uname|os|password|amosrb_pid|gawk_pid|session_id|sshdpid|sshdport|cpplinux|comcli|yangcli|cloudmom|momversion|momfile|nodetype|Me|comtopmomversion|momparts|rats|gnbfunctions|mibprefix|momdocnumber|momdocrevision|cellomomversion|cppversion|returncode|command_result|action_result|nr_of_mos_ok|nr_of_mos|nr_of_alarms|nr_of_scanners|nr_of_counter_instances|nr_of_vars|nr_of_lines|split_last|split_separator|errorline|errorcmdline|nextcmdline|bg_status|bg_log|bg_runtime|bg_command|logfile|[0-9]+)>'
+syn match   moshellVar       '\v\$[A-Za-z_][A-Za-z0-9_]*'
 
 syn match   moshellHashVar   '\v\$[A-Za-z_][A-Za-z0-9_]*\[[^\]]+\]' contains=moshellHashBracket
 syn region  moshellHashBracket matchgroup=moshellDelimiter start='\[' end='\]' contained contains=moshellPresetVar,moshellVar,moshellHashKey
 syn match   moshellHashKey   '\v[^\]$]+' contained
 
-syn match   moshellVar       '\v\$[A-Za-z_][A-Za-z0-9_]*'
+syn match   moshellPresetVar '\v\$(moshell_version|moshelldir|moshellrc|globmoshellrc|gawk|scripts|logdir|tempdir|jarxmldir|moshell_cmdfile|ipaddress|ws_ip|local_ws_ip|nodename|uname|os|password|amosrb_pid|gawk_pid|session_id|sshdpid|sshdport|cpplinux|comcli|yangcli|cloudmom|momversion|momfile|nodetype|Me|comtopmomversion|momparts|rats|gnbfunctions|mibprefix|momdocnumber|momdocrevision|cellomomversion|cppversion|returncode|command_result|action_result|nr_of_mos_ok|nr_of_mos|nr_of_alarms|nr_of_scanners|nr_of_counter_instances|nr_of_vars|nr_of_lines|split_last|split_separator|errorline|errorcmdline|nextcmdline|bg_status|bg_log|bg_runtime|bg_command|logfile|[0-9]+)>'
 
 " ---------------------------------------------------------------------------
-" MO Identifiers (FDN / LDN / RDN): Class=ID with calm XML-aligned tones
+" MO Identifiers (FDN / LDN / RDN): Class=ID or Class= (all instances)
 " ---------------------------------------------------------------------------
-syn match   moshellMoPair  '\v([A-Za-z0-9_$-])@<!\^?[A-Za-z][A-Za-z0-9_\[\]\.]*\=([^=])@=[^[:space:],;]+' contains=moshellRegexToken,moshellMoClass,moshellMoEq,moshellMoId
+syn match   moshellMoPair  '\v([A-Za-z0-9_$-])@<!\^?[A-Za-z][A-Za-z0-9_\[\]\.]*\=([^=])@=[^[:space:],;]*' contains=moshellRegexToken,moshellMoClass,moshellMoEq,moshellMoId
 syn match   moshellMoClass '\v\^?\zs[A-Za-z][A-Za-z0-9_\[\]\.]*\ze\=' contained contains=moshellRegexToken
 syn match   moshellMoEq    '\v\=' contained
 syn match   moshellMoId    '\v(\=)@<=[^[:space:],;]+' contained contains=moshellPresetVar,moshellHashVar,moshellVar,moshellRegexToken

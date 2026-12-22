@@ -7,8 +7,8 @@ const L_PREFIX_MO_CMD = /^l(?:get|hget|kget|zget|pr|prs|prm|ma|mr|st|lk|set|eset
  * Explain what MoShell will match for an MO target token (FDN / LDN / RDN / regex).
  */
 function explainMoTarget(token: string, lineCommand: string): vscode.MarkdownString | undefined {
-  // Only analyze tokens that look like MO Class=ID (or comma-separated paths)
-  if (!/^\^?[A-Za-z][A-Za-z0-9_[\].]*=[^\s,;]+/.test(token)) {
+  // Only analyze tokens that look like MO Class=ID or Class= (all instances)
+  if (!/^\^?[A-Za-z][A-Za-z0-9_[\].]*=[^\s,;]*/.test(token)) {
     return undefined;
   }
 
