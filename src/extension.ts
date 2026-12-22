@@ -85,11 +85,29 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
     }
 
     // -------------------------------------------------------------------------
-    // Block tracking: if/fi, for/done, func/endfunc, and else / else if checks
+    // Block tracking: if/fi, for/done, func/endfunc, nesting & else checks
     // -------------------------------------------------------------------------
     if (/^if\b/.test(code)) {
+      if (blockStack.some((b) => b.kind === 'if')) {
+        issues.push(
+          new vscode.Diagnostic(
+            lineRange,
+            'MoShell does not support nested `if` statements (`if` inside `if`). Extract the inner logic into a `func` instead.',
+            vscode.DiagnosticSeverity.Error
+          )
+        );
+      }
       blockStack.push({ kind: 'if', line: i });
     } else if (/^for\b/.test(code)) {
+      if (blockStack.some((b) => b.kind === 'for')) {
+        issues.push(
+          new vscode.Diagnostic(
+            lineRange,
+            'MoShell does not support nested `for` loops (`for` inside `for`). Extract the inner loop into a `func` instead.',
+            vscode.DiagnosticSeverity.Error
+          )
+        );
+      }
       blockStack.push({ kind: 'for', line: i });
     } else if (/^func\b/.test(code)) {
       blockStack.push({ kind: 'func', line: i });
@@ -168,7 +186,7 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
     }
 
     // -------------------------------------------------------------------------
-    // Rule 3: Variable assignment requires spaces around `=` ($var = value)
+    // Rule 3: Variable assignment spacing & single arithmetic op per line
     // -------------------------------------------------------------------------
     if (/^\$[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]+\])?\s*=/.test(code)) {
       const hasSpacesAroundEquals = /^\$[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]+\])?\s+=(?:\s+|$)/.test(code);
@@ -180,11 +198,26 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
             vscode.DiagnosticSeverity.Error
           )
         );
+      } else {
+        // Check for >1 arithmetic operator on one line (skip string replacement `-s`/`-r` and quotes)
+        const rhs = code.replace(/^\$[A-Za-z_][A-Za-z0-9_]*(?:\[[^\]]+\])?\s+=\s*/, '');
+        if (!rhs.includes(' -s ') && !rhs.includes('"') && !rhs.includes("'")) {
+          const arithOps = rhs.match(/\s[+\-*/]\s/g);
+          if (arithOps && arithOps.length > 1) {
+            issues.push(
+              new vscode.Diagnostic(
+                lineRange,
+                'MoShell allows only one arithmetic operation per line (e.g. `$a = $b + $c`, not `$a = $b + $c + $d`).',
+                vscode.DiagnosticSeverity.Error
+              )
+            );
+          }
+        }
       }
     }
 
     // -------------------------------------------------------------------------
-    // Rule 4: `if` / `else if` operators require spaces on both sides
+    // Rule 4: `if` / `else if` operator spacing, mixed &&/||, and parentheses
     // -------------------------------------------------------------------------
     if (/^(?:else\s+)?if\b/.test(code)) {
       const condition = code.replace(/^(?:else\s+)?if\s+/, '');
@@ -193,6 +226,24 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
           new vscode.Diagnostic(
             lineRange,
             'MoShell condition operators (`==`, `!=`, `~`, `!~`) require spaces on both sides.',
+            vscode.DiagnosticSeverity.Error
+          )
+        );
+      }
+      if (condition.includes('&&') && condition.includes('||')) {
+        issues.push(
+          new vscode.Diagnostic(
+            lineRange,
+            'MoShell does not allow mixing `&&` and `||` on the same `if` line.',
+            vscode.DiagnosticSeverity.Error
+          )
+        );
+      }
+      if (/[()]/.test(condition)) {
+        issues.push(
+          new vscode.Diagnostic(
+            lineRange,
+            'Grouping conditions with parentheses `(...)` is not supported in MoShell.',
             vscode.DiagnosticSeverity.Error
           )
         );

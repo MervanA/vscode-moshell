@@ -23,7 +23,8 @@ Syntax highlighting, hover documentation, context-aware autocomplete, live linti
 
 ### Live Linter (Diagnostics)
 Shell-escape aware (ignores `!` and `l ` Linux lines and backtick captures to avoid false positives):
-- **Unclosed / mismatched blocks:** `if`/`fi`, `for`/`done`, `func`/`endfunc`, plus invalid `else` typos (`else~`, `elseif`, `elif`) or `else` outside `if`.
+- **Unclosed / mismatched blocks & nesting quirks:** Catches unclosed `if`/`fi`, `for`/`done`, `func`/`endfunc`, invalid `else` typos (`else~`, `elseif`, `elif`), and MoShell's **no nested `if` inside `if`** / **no nested `for` inside `for`** runtime limits.
+- **MoShell expression quirks:** Errors on mixing `&&` and `||` on one `if` line, grouping with `(...)`, multiple arithmetic operations on one line (`$a = $b + $c + $d`), or missing spaces around `=` / `==` / `!=` / `~` / `!~`.
 - **Unanchored MO write warning:** Warns on plain `Class=Id` targets in `set`/`bl`/`deb`/`acc`/`del`/`rdel` when `safe+` is not active (e.g. `bl EUtranCellFDD=1` can also match `EUtranCellFDD=10`).
 - **Loop safety:** Warns on `sleep` inside a `for` loop (suggests `wait`, since `sleep` hangs on abort).
 - **Operator spacing:** Errors on missing spaces around `=` in `$var = value` or `==`/`!=`/`~`/`!~` in `if` / `else if`.

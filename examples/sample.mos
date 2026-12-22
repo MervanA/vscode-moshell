@@ -35,18 +35,22 @@ else
   $EMR_DATE = N/A
 fi
 
-# User-defined function for NR FDD bandwidth
+# User-defined function for NR FDD bandwidth (uses func to avoid nested if)
+func sum_nr_fdd_carriers
+  for $mo in nrCarrierGroup
+    get $mo arfcnDL > $arfcn
+    if $arfcn < 600000
+      get $mo bSChannelBwDL > $bw
+      $NRFDDBW5MHz = $NRFDDBW5MHz + $bw
+    fi
+  done
+endfunc
+
 func nr_bandwidth
   $NRFDDBW5MHz = 0
   ma nrCarrierGroup ^NRSectorCarrier
   if $nr_of_mos > 0
-    for $mo in nrCarrierGroup
-      get $mo arfcnDL > $arfcn
-      if $arfcn < 600000
-        get $mo bSChannelBwDL > $bw
-        $NRFDDBW5MHz = $NRFDDBW5MHz + $bw
-      fi
-    done
+    sum_nr_fdd_carriers
   fi
   mr nrCarrierGroup
   $NRFDDBW5MHzreq = $NRFDDBW5MHz / 5
