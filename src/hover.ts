@@ -65,8 +65,14 @@ export function createHoverProvider(): vscode.HoverProvider {
       const lineText = doc.lineAt(position.line).text;
       const trimmed = lineText.trim();
 
-      // Ignore blank lines and comments
-      if (!trimmed || trimmed.startsWith('#')) {
+      // Ignore blank lines and comments (# or //)
+      if (!trimmed || trimmed.startsWith('#') || trimmed.startsWith('//')) {
+        return undefined;
+      }
+
+      // Ignore cursor positioned inside an inline # or // comment
+      const beforeCursor = lineText.slice(0, position.character);
+      if (/(?:^|\s)(?:#|\/\/)/.test(beforeCursor)) {
         return undefined;
       }
 

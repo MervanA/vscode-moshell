@@ -34,6 +34,10 @@
         {
           "name": "comment.line.number-sign.moshell",
           "match": "(?:^|\\s)#.*$"
+        },
+        {
+          "name": "comment.line.double-slash.moshell",
+          "match": "(?:^|\\s)//.*$"
         }
       ]
     },

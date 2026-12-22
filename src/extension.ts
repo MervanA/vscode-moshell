@@ -48,8 +48,8 @@ export function deactivate(): void {
 function stripEmbeddedShellAndComments(line: string): string {
   // Replace backtick-quoted Unix commands with a safe placeholder
   const withoutBackticks = line.replace(/`[^`]*`/g, '""');
-  // Strip trailing comments preceded by whitespace
-  return withoutBackticks.replace(/\s+#.*$/, '').trim();
+  // Strip trailing comments (# or //) preceded by whitespace
+  return withoutBackticks.replace(/\s+(?:#|\/\/).*$/, '').trim();
 }
 
 function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
@@ -61,10 +61,11 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
     const lineObj = doc.lineAt(i);
     const trimmed = lineObj.text.trim();
 
-    // Skip blank lines, full-line comments, and Linux shell escapes (! or "l ")
+    // Skip blank lines, full-line comments (# or //), and Linux shell escapes (! or "l ")
     if (
       !trimmed ||
       trimmed.startsWith('#') ||
+      trimmed.startsWith('//') ||
       trimmed.startsWith('!') ||
       /^l\s+/.test(trimmed)
     ) {

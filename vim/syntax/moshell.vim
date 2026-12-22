@@ -14,10 +14,10 @@ let s:cpo_save = &cpo
 set cpo&vim
 
 " ---------------------------------------------------------------------------
-" Comments
+" Comments (# standard and // silent)
 " ---------------------------------------------------------------------------
 syn keyword moshellTodo contained TODO FIXME XXX NOTE HACK
-syn match   moshellComment '\v(^|\s)\zs#.*$' contains=moshellTodo,@Spell
+syn match   moshellComment '\v(^|\s)\zs(#|//).*$' contains=moshellTodo,@Spell
 
 " ---------------------------------------------------------------------------
 " Linux Shell Escapes (! line)

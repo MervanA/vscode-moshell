@@ -46,8 +46,8 @@ export function createCompletionProvider(): vscode.CompletionItemProvider {
       const linePrefix = doc.lineAt(position.line).text.slice(0, position.character);
       const trimmedPrefix = linePrefix.trimStart();
 
-      // Ignore comment lines
-      if (trimmedPrefix.startsWith('#')) {
+      // Ignore comment lines (# or //) and inline comments
+      if (trimmedPrefix.startsWith('#') || trimmedPrefix.startsWith('//') || /\s(?:#|\/\/)/.test(linePrefix)) {
         return undefined;
       }
 
