@@ -2,6 +2,8 @@
 
 Syntax highlighting, hover documentation, context-aware autocomplete, live linting, and snippets for **Ericsson MoShell / AMOS (`.mos`)** scripts, built against **MoShell 26.0y**.
 
+![MoShell / AMOS Language Support Demo](images/demo.gif)
+
 ## Features
 
 ### Syntax Highlighting (`.mos`, `.moshell`, `moshellrc`, `globmoshellrc`)
@@ -31,7 +33,23 @@ Shell-escape aware (ignores `!` and `l ` Linux lines and backtick captures to av
 - **Performance hint:** Advises narrow `lt` regexes instead of `lt all`.
 
 ### Code Snippets
-Type any prefix in a `.mos` file and press `Tab`:
+Snippets are ready-made `.mos` templates that follow MoShell 26.0y best practices.
+
+**How to use them:**
+1. Open any `.mos` file and type a prefix below (for example, `formo`).
+2. Press **`Tab`** (or `Enter`) to expand the template.
+3. Type your values and press **`Tab`** to jump to the next highlighted placeholder.
+
+For example, typing `formo` + `Tab` expands to:
+```mos
+ma moGrp ^EUtranCell[FT]DD
+if $nr_of_mos > 0
+  for $mo in moGrp
+    get $mo attribute > $val
+  done
+fi
+mr moGrp
+```
 
 | Prefix | Description |
 | :--- | :--- |
