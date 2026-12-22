@@ -4,7 +4,7 @@
 
 **Write Ericsson MoShell scripts without guessing flags, breaking loops, or locking the wrong cell.**
 
-[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-v0.1.2-00B874?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=MervanA.moshell-language)
+[![Visual Studio Marketplace](https://img.shields.io/badge/VS%20Code%20Marketplace-v0.1.3-00B874?style=flat-square)](https://marketplace.visualstudio.com/items?itemName=MervanA.moshell-language)
 [![MoShell](https://img.shields.io/badge/MoShell-26.0y-6592EB?style=flat-square)](https://github.com/MervanA/vscode-moshell)
 [![License](https://img.shields.io/badge/License-MIT-F59632?style=flat-square)](LICENSE)
 

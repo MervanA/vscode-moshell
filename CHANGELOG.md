@@ -2,6 +2,11 @@
 
 All notable changes to the **MoShell / AMOS Language Support** extension will be documented in this file.
 
+## [0.1.3] - 2026-12-23
+
+### Fixed
+- **Demo GIF:** Updated Scene 3 in `images/demo.gif` to use valid MoShell single `=` equality in `if` conditions.
+
 ## [0.1.2] - 2026-12-23
 
 ### Fixed

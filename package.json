@@ -2,7 +2,7 @@
   "name": "moshell-language",
   "displayName": "MoShell / AMOS Language Support",
   "description": "Syntax highlighting, hover docs, context-aware autocomplete, linting, and snippets for Ericsson MoShell / AMOS (.mos) scripts (MoShell 26.0y).",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "publisher": "MervanA",
   "license": "MIT",
   "icon": "images/icon.png",
