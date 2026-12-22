@@ -222,8 +222,17 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
     // -------------------------------------------------------------------------
     if (/^(?:else\s+)?if\b/.test(code)) {
       const condition = code.replace(/^(?:else\s+)?if\s+/, '');
-      // Check each condition operator (==, !=, !~, ~) as a whole token so `!~` isn't split into `!` + `~`
-      const opRegex = /(?<![=!])(?:==|!=|!~|~)(?!=)/g;
+      if (/(?:^|\s)==(?:\s|$)/.test(condition) || /\S==\S|\S==\s|\s==\S/.test(condition)) {
+        issues.push(
+          new vscode.Diagnostic(
+            lineRange,
+            'MoShell uses `=` (not `==`) for equality in `if` conditions.',
+            vscode.DiagnosticSeverity.Error
+          )
+        );
+      }
+      // Check each valid MoShell condition operator (!=, !~, >=, <=, ~, >, <) as a whole token
+      const opRegex = /(?<![=!<>])(?:!=|!~|>=|<=|~)(?!=)/g;
       let opMatch: RegExpExecArray | null;
       let missingOpSpace = false;
       while ((opMatch = opRegex.exec(condition)) !== null) {
@@ -240,7 +249,7 @@ function lintMoshell(doc: vscode.TextDocument): vscode.Diagnostic[] {
         issues.push(
           new vscode.Diagnostic(
             lineRange,
-            'MoShell condition operators (`==`, `!=`, `~`, `!~`) require spaces on both sides.',
+            'MoShell condition operators (`=`, `!=`, `~`, `!~`, `>`, `<`, `>=`, `<=`) require spaces on both sides.',
             vscode.DiagnosticSeverity.Error
           )
         );

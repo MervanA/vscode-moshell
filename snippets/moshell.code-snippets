@@ -29,7 +29,7 @@
   "If Block": {
     "prefix": "if",
     "body": [
-      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:value}",
+      "if ${1:\\$var} ${2|=,!=,~,!~,>,<,>=,<=|} ${3:value}",
       "  $0",
       "fi"
     ],
@@ -38,7 +38,7 @@
   "If / Else Block": {
     "prefix": "ifelse",
     "body": [
-      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:value}",
+      "if ${1:\\$var} ${2|=,!=,~,!~,>,<,>=,<=|} ${3:value}",
       "  ${4:# true branch}",
       "else",
       "  ${5:# false branch}",
@@ -49,9 +49,9 @@
   "If / Else If / Else Block": {
     "prefix": "ifelif",
     "body": [
-      "if ${1:\\$var} ${2|==,!=,~,!~,>,<|} ${3:val1}",
+      "if ${1:\\$var} ${2|=,!=,~,!~,>,<,>=,<=|} ${3:val1}",
       "  ${4:# branch 1}",
-      "else if ${1:\\$var} ${5|==,!=,~,!~,>,<|} ${6:val2}",
+      "else if ${1:\\$var} ${5|=,!=,~,!~,>,<,>=,<=|} ${6:val2}",
       "  ${7:# branch 2}",
       "else",
       "  ${8:# fallback}",

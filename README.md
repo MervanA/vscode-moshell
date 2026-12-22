@@ -45,7 +45,7 @@ Catches real MoShell runtime traps *before* you run on a live node (while stayin
 | `sleep` inside a `for` loop | Hangs if the loop is aborted—use `wait` |
 | Mixing `&&` and `||`, or `(...)` in `if` | Not supported by MoShell's expression parser |
 | Multi-op math (`$a = $b + $c + $d`) | MoShell allows only one arithmetic op per line |
-| Missing spaces around `=` / `==` / `~` / `!~` | MoShell requires spaces on both sides of operators |
+| `==` in `if` or missing spaces around `=` / `!=` / `~` / `!~` | MoShell uses single `=` in `if` and requires spaces on both sides |
 | Unclosed blocks & `else` typos (`elseif`, `else~`) | Catches broken control flow immediately |
 | `lt all` | Hint to load only the MO classes you need |
 
