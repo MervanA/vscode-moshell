@@ -87,6 +87,28 @@ mr moGrp
 
 ---
 
+## Portable Vim / Neovim Support
+
+Working directly on a Linux server, jumpbox, or ENM host? The [`vim/`](vim/) folder includes standalone, zero-dependency syntax highlighting and filetype detection that installs **only in your home directory** (no root or server-wide changes).
+
+```sh
+# Install into ~/.vim (and/or ~/.config/nvim if present)
+sh vim/install.sh
+```
+
+Or copy the 3 files manually into `~/.vim/` (Vim) or `~/.config/nvim/` (Neovim):
+
+```sh
+mkdir -p ~/.vim/ftdetect ~/.vim/ftplugin ~/.vim/syntax
+cp vim/ftdetect/moshell.vim ~/.vim/ftdetect/
+cp vim/ftplugin/moshell.vim ~/.vim/ftplugin/
+cp vim/syntax/moshell.vim   ~/.vim/syntax/
+```
+
+Uses standard Vim highlight groups (`Tag`, `Constant`, `String`, `Function`, `Keyword`, `Special`), so it matches [Midnight Oasis for Vim](https://github.com/MervanA/midnight-oasis) and any other Vim colorscheme out of the box.
+
+---
+
 ## Support
 
 If MoShell / AMOS Language Support brightens your workflow, feel free to humbly [buy me a coffee](https://buymeacoffee.com/mervana). Thank you!

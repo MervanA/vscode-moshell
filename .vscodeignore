@@ -7,3 +7,4 @@ examples/**
 **/*.vsix
 node_modules/**
 out/**/*.map
+vim/**
