@@ -2,6 +2,13 @@
 
 All notable changes to the **MoShell / AMOS Language Support** extension will be documented in this file.
 
+## [0.1.1] - 2026-12-23
+
+### Added
+- **MoShell `//` Silent Comments:** Full support for `//` comments (full-line and inline) across syntax highlighting, hover, autocomplete, and linting without leaking syntax inside comments.
+- **Empty-ID MO Class Filters:** Highlighting and hover support for `Class=` filters matching all instances of an MO class (e.g., `^EUtranCell[FT]DD=`, `^NRCellDU=`).
+- **Portable Vim / Neovim Support:** Standalone user-local `vim/` folder in the repository (`~/.vim` / `~/.config/nvim`, no root required).
+
 ## [0.1.0] - 2026-12-23
 
 ### Added
